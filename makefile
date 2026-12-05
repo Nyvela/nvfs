@@ -8,6 +8,14 @@ ifeq ($(strip $(BIN_NAME)),)
 $(error BIN_NAME is not defined (see prog.conf))
 endif
 
+ifeq ($(strip $(NVMED_PATH)),)
+$(error NVMED_PATH is not defined. (see prog.conf))
+endif
+
+ifeq ($(strip $(NYVD_PATH)),)
+$(error NYVD_PATH is not defined. (see prog.conf))
+endif
+
 CC := gcc
 LD := ld
 OBJCOPY := objcopy
@@ -19,10 +27,11 @@ ELF := $(TARGET).elf
 BIN := $(TARGET).bin
 
 CFLAGS := -ffreestanding -m64 -mno-red-zone \
+          -mgeneral-regs-only -mpreferred-stack-boundary=3 \
           -fno-stack-protector -fno-pie -fno-pic \
           -ffunction-sections -fdata-sections \
           -Wall -Wextra \
-          -Iinclude -I$(USERLIB_PATH)
+          -Iinclude -I$(USERLIB_PATH) -I$(NVMED_PATH) -I$(NYVD_PATH)
 
 LDFLAGS := -nostdlib -static -Wl,--gc-sections -T linker.ld
 SRC := $(shell find src -type f -name '*.c')
