@@ -5,7 +5,10 @@
 #define NVFS_VERSION 1
 #define NVFS_DEFAULT_FT_BLOCK_COUNT 63
 
-#define NVFS_FLAG_ACTIVE (1u << 0);
+#define NVFS_FLAG_ACTIVE (1u << 0)
+
+#define NVFS_IO_FAILED -1
+#define NVFS_NOT_FOUND 0
 
 typedef struct nvfs_superblock {
   uint32_t magic;
@@ -19,7 +22,7 @@ typedef struct nvfs_superblock {
 
 typedef struct nvfs_ft_entry {
   uint16_t id, flags;
-  uint8_t filename[44], extension[4];
+  uint8_t filename[48];
   uint32_t size_in_bytes;
   uint32_t data_starting_lba;
   uint32_t data_block_count;
